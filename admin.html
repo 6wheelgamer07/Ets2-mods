@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0f2b">
+  <title>MOD UPLOAD | 6 WHEEL GAMER</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/logo.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/admin.css">
+</head>
+<body class="adminBody">
+  <header class="siteHeader">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="/" aria-label="6 Wheel Gamer home">
+        <img class="brandLogoImage" src="/assets/logo.webp" alt="6 Wheel Gamer mod logo" width="68" height="68">
+        <span class="brandName">6 WHEEL <b>GAMER</b></span>
+      </a>
+      <div class="navActions">
+        <a class="navLink" href="/">← BACK TO SITE</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap adminWrap">
+    <div class="eyebrow"><i></i> OWNER CONTROL ROOM</div>
+    <h1 class="adminTitle">MOD <em>UPLOAD.</em></h1>
+    <p class="adminLead">Add a new mod to the 6 WHEEL GAMER library. It shows on the home page right after you publish.</p>
+
+    <section id="stateLoading" class="adminCard">
+      <p class="adminHint">Checking sign in...</p>
+    </section>
+
+    <section id="stateSignedOut" class="adminCard" hidden>
+      <h2>Sign in to continue</h2>
+      <p>Sign in with your Freebuff account (Google, GitHub or Apple). Only the site owner can upload mods.</p>
+      <a class="adminBtn pink" href="/auth/freebuff/signin?returnTo=/admin">SIGN IN WITH FREEBUFF</a>
+    </section>
+
+    <section id="stateClaim" class="adminCard" hidden>
+      <h2>Claim this site</h2>
+      <p>Signed in as <strong id="claimWho"></strong>. Enter the one-time claim code to make this account the owner. You need to do this only once.</p>
+      <form id="claimForm" class="adminForm">
+        <label class="adminField">
+          <span>Claim code</span>
+          <input type="text" id="claimCode" required autocomplete="off" placeholder="6W-XXXX-XXXX">
+        </label>
+        <p class="adminError" id="claimError" hidden></p>
+        <button type="submit" class="adminBtn pink" id="claimBtn">CLAIM OWNER</button>
+      </form>
+    </section>
+
+    <section id="stateNotOwner" class="adminCard" hidden>
+      <h2>Not the owner</h2>
+      <p>This Freebuff account is not the owner of this site. Signed in as <strong id="notOwnerWho"></strong>.</p>
+      <form method="post" action="/auth/freebuff/signout" class="signoutForm">
+        <input type="hidden" name="returnTo" value="/admin">
+        <button type="submit" class="adminBtn ghost">SIGN OUT</button>
+      </form>
+    </section>
+
+    <section id="stateOwner" hidden>
+      <div class="adminBar">
+        <span class="adminWho"><span class="statusDot"></span> OWNER: <strong id="ownerWho"></strong></span>
+        <form method="post" action="/auth/freebuff/signout" class="signoutForm">
+          <input type="hidden" name="returnTo" value="/admin">
+          <button type="submit" class="adminBtn ghost">SIGN OUT</button>
+        </form>
+      </div>
+
+      <div class="adminCard">
+        <h2>Upload a new mod</h2>
+        <form id="uploadForm" class="adminForm" novalidate>
+          <div class="coverPick">
+            <label class="coverDrop" for="coverFile" id="coverDrop">
+              <img id="coverPreview" alt="Cover preview" hidden>
+              <span id="coverDropText"><b>CHOOSE COVER IMAGE</b><small>JPG, PNG or WebP · max 5 MB</small></span>
+            </label>
+            <input type="file" id="coverFile" accept="image/jpeg,image/png,image/webp" hidden>
+          </div>
+
+          <label class="adminField">
+            <span>Mod title</span>
+            <input type="text" id="fTitle" maxlength="90" required placeholder="e.g. NEW BUS MOD">
+          </label>
+
+          <div class="adminRow">
+            <label class="adminField">
+              <span>Category</span>
+              <select id="fCategory">
+                <option>Bussid Buses</option>
+                <option>Bussid Trucks</option>
+                <option>ETS2 Mods</option>
+              </select>
+            </label>
+            <label class="adminField">
+              <span>Release date</span>
+              <input type="text" id="fDate" maxlength="24" required placeholder="23 DEC 2026">
+            </label>
+          </div>
+
+          <label class="adminField">
+            <span>Description</span>
+            <textarea id="fDesc" rows="3" maxlength="600" required placeholder="Short description shown on the mod card."></textarea>
+          </label>
+
+          <div class="adminRow">
+            <label class="adminField">
+              <span>Download link</span>
+              <input type="url" id="fDownload" required placeholder="https://sharemods.com/...">
+            </label>
+            <label class="adminField">
+              <span>Download host</span>
+              <input type="text" id="fHost" maxlength="40" value="ShareMods">
+            </label>
+          </div>
+
+          <div class="adminRow">
+            <label class="adminField">
+              <span>Video link (optional)</span>
+              <input type="url" id="fVideo" placeholder="https://youtu.be/...">
+            </label>
+            <label class="adminField">
+              <span>Blog post link (optional)</span>
+              <input type="url" id="fPost" placeholder="https://dangerdrivers.blogspot.com/...">
+            </label>
+          </div>
+
+          <label class="adminCheck"><input type="checkbox" id="fPassword"> Password is shown in the video</label>
+
+          <p class="adminError" id="uploadError" hidden></p>
+          <p class="adminOk" id="uploadOk" hidden></p>
+          <button type="submit" class="adminBtn pink" id="uploadBtn">PUBLISH MOD</button>
+        </form>
+      </div>
+
+      <div class="adminCard">
+        <h2>Uploaded mods</h2>
+        <p class="adminHint" id="adminListHint">Loading...</p>
+        <div class="adminModList" id="adminModList"></div>
+      </div>
+
+      <div class="adminCard">
+        <h2>Visitors · email + last login</h2>
+        <p class="adminHint" id="visitorListHint">Loading...</p>
+        <div class="adminModList" id="visitorList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footerInner">
+      <div class="footerBottom">
+        <small>Owner upload page. Only the site owner can publish mods.</small>
+        <div class="footerLinks"><small>© <span id="year">2026</span> 6 WHEEL GAMER</small></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/admin.js"></script>
+</body>
+</html>

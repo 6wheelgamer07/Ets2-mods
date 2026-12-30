@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0f2b">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('wwg_theme');
+      var today = new Date();
+      var tm = today.getMonth(), td = today.getDate(), ty = today.getFullYear();
+      var diwaliDates = ['2025-10-20', '2026-11-8', '2027-10-29', '2028-10-17', '2029-11-5', '2030-10-26', '2031-11-14', '2032-11-2', '2033-10-22', '2034-11-10', '2035-10-30'];
+      var seasonal = null;
+      if (tm === 11 && td === 25) seasonal = 'xmas';
+      else if (tm === 0 && td === 1) seasonal = 'newyear';
+      else if (diwaliDates.indexOf(ty + '-' + (tm + 1) + '-' + td) !== -1) seasonal = 'diwali';
+      if (seasonal) document.documentElement.dataset.theme = seasonal;
+      else if (savedTheme === 'cyber' || savedTheme === 'lava' || savedTheme === 'green' || savedTheme === 'adhu') document.documentElement.dataset.theme = savedTheme;
+      var savedTemplate = localStorage.getItem('wwg_template');
+      if (savedTemplate === 'spotlight' || savedTemplate === 'compact' || savedTemplate === 'list' || savedTemplate === 'allmods' || savedTemplate === 'adhu') document.documentElement.dataset.template = savedTemplate;
+      var savedEffect = localStorage.getItem('wwg_effect');
+      document.documentElement.dataset.effect = (savedEffect === 'spark' || savedEffect === 'off') ? savedEffect : 'mass';
+      var savedFx = localStorage.getItem('wwg_fx');
+      document.documentElement.dataset.fx = (savedFx === 'crackers' || savedFx === 'off') ? savedFx : 'snow';
+    } catch (e) {}
+  </script>
+  <title>6WHEELGAMER | 6 WHEEL GAMER Mod Library</title>
+  <meta name="description" content="Free Indian bus, truck, traffic and map mods for Euro Truck Simulator 2 and Bussid by 6 WHEEL GAMER.">
+  <link rel="icon" href="assets/logo.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="santaSleigh" aria-hidden="true"><img src="assets/santa.svg" alt=""></div>
+  <div id="visitorGate" class="visitorGate" role="dialog" aria-label="Sign in required">
+    <div class="visitorGateInner">
+      <p class="nyKicker">6 WHEEL GAMER</p>
+      <h2 class="nyTitle" id="gateTitle">Sign in to continue</h2>
+      <p class="nySub" id="gateSub">Sign in or create an account with your email and password.</p>
+
+      <form id="loginForm" class="visitorAuthForm" data-view="login">
+        <input type="email" name="email" placeholder="Email" required autocomplete="email">
+        <input type="password" name="password" placeholder="Password" required minlength="6" autocomplete="current-password">
+        <div class="visitorAuthActions">
+          <button type="submit" class="visitorAuthBtn">SIGN IN</button>
+        </div>
+        <p class="visitorAuthMsg" id="loginMsg"></p>
+        <p class="visitorAuthSwitch">
+          <button type="button" class="linkBtn" data-view="register">Create account</button>
+          <span class="switchSep">·</span>
+          <button type="button" class="linkBtn" data-view="forgot">Forgot password?</button>
+        </p>
+      </form>
+
+      <form id="registerForm" class="visitorAuthForm" data-view="register" hidden>
+        <input type="email" name="email" placeholder="Email" required autocomplete="email">
+        <input type="password" name="password" placeholder="Password (min 6)" required minlength="6" autocomplete="new-password">
+        <div class="visitorAuthActions">
+          <button type="submit" class="visitorAuthBtn">CREATE ACCOUNT</button>
+        </div>
+        <p class="visitorAuthMsg" id="registerMsg"></p>
+        <p class="visitorAuthSwitch"><button type="button" class="linkBtn" data-view="login">Back to sign in</button></p>
+      </form>
+
+      <form id="forgotForm" class="visitorAuthForm" data-view="forgot" hidden>
+        <input type="email" name="email" placeholder="Email" required autocomplete="email">
+        <div class="visitorAuthActions">
+          <button type="submit" class="visitorAuthBtn">SEND RESET CODE</button>
+        </div>
+        <p class="visitorAuthMsg" id="forgotMsg"></p>
+        <p class="visitorAuthSwitch"><button type="button" class="linkBtn" data-view="login">Back to sign in</button></p>
+      </form>
+
+      <form id="resetForm" class="visitorAuthForm" data-view="reset" hidden>
+        <input type="email" name="email" placeholder="Email" required autocomplete="email" readonly>
+        <input type="text" name="token" placeholder="Reset code" required autocomplete="off" spellcheck="false">
+        <input type="password" name="password" placeholder="New password (min 6)" required minlength="6" autocomplete="new-password">
+        <div class="visitorAuthActions">
+          <button type="submit" class="visitorAuthBtn">RESET PASSWORD</button>
+        </div>
+        <p class="visitorAuthMsg" id="resetMsg"></p>
+        <p class="visitorAuthSwitch"><button type="button" class="linkBtn" data-view="login">Back to sign in</button></p>
+      </form>
+    </div>
+  </div>
+  <div id="nyOverlay" class="nyOverlay" role="dialog" aria-label="Happy New Year">
+    <button type="button" class="nyClose" aria-label="Close">✕</button>
+    <div class="nyInner">
+      <p class="nyKicker">TEAM ROAD X</p>
+      <h2 class="nyTitle">Happy New Year</h2>
+      <p class="nyYear">2027</p>
+      <p class="nySub">New mods, new drives. Let's ride.</p>
+    </div>
+  </div>
+  <header class="siteHeader">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="6 Wheel Gamer home">
+        <img class="brandLogoImage" src="assets/logo.webp" alt="6 Wheel Gamer mod logo" width="68" height="68">
+        <span class="brandName">6 WHEEL <b>GAMER</b></span>
+      </a>
+      <div class="navActions">
+        <a class="navLink activeNavTab" href="#top">HOME</a>
+        <a class="navLink" href="#library">MODS HUB <span class="navPillCount" id="navCount">11</span></a>
+        <button type="button" class="navLink navAddMod" id="navAddMod" hidden>＋ ADD MOD</button>
+        <a class="navSocial navYoutube" href="https://youtube.com/@6wheelgamer" target="_blank" rel="noreferrer" aria-label="YouTube Channel">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" class="socialIcon" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          <span>YOUTUBE</span><span class="arrow">↗</span>
+        </a>
+        <button type="button" class="navSocial navProfile" id="navProfile" hidden aria-label="My profile">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" class="socialIcon" aria-hidden="true"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.42 0-8 2.24-8 5v2h16v-2c0-2.76-3.58-5-8-5z"/></svg>
+          <span>PROFILE</span>
+        </button>
+        <a class="navSocial navAdmin" id="navAdmin" href="/admin" aria-label="Admin panel" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" class="socialIcon" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+          <span>ADMIN</span>
+        </a>
+        <a class="navSocial navInsta" href="https://www.instagram.com/6_wheel_gamer.07" target="_blank" rel="noreferrer" aria-label="Instagram Profile">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" class="socialIcon" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          <span>INSTA</span><span class="arrow">↗</span>
+        </a>
+        <a class="navSocial navBlog" href="https://dangerdrivers.blogspot.com/" target="_blank" rel="noreferrer" aria-label="Website and blog">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" class="socialIcon" aria-hidden="true"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42L17.59 5H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>
+          <span>BLOG</span><span class="arrow">↗</span>
+        </a>
+        <select id="themeSelect" class="navTheme" aria-label="Change website theme" title="Change website theme" hidden>
+          <option value="neon">THEME · NEON ZONE</option>
+          <option value="cyber">THEME · CYBER BLUE</option>
+          <option value="lava">THEME · LAVA</option>
+          <option value="green">THEME · GREEN</option>
+          <option value="adhu">THEME · ADHU CUSTOMS</option>
+          <option value="xmas">THEME · CHRISTMAS</option>
+          <option value="newyear">THEME · NEW YEAR</option>
+          <option value="diwali">THEME · DIWALI</option>
+        </select>
+        <select id="templateSelect" class="navTheme" aria-label="Change website template" title="Change website template" hidden>
+          <option value="neon">TEMPLATE · NEON ZONE</option>
+          <option value="spotlight">TEMPLATE · SPOTLIGHT</option>
+          <option value="compact">TEMPLATE · COMPACT</option>
+          <option value="list">TEMPLATE · GARAGE LIST</option>
+          <option value="allmods">TEMPLATE · ALLMODS</option>
+          <option value="adhu">TEMPLATE · ADHU CUSTOMS</option>
+        </select>
+        <select id="effectSelect" class="navTheme" aria-label="Change mouse effect" title="Change mouse effect" hidden>
+          <option value="mass">EFFECT · MASS</option>
+          <option value="spark">EFFECT · SPARK</option>
+          <option value="off">EFFECT · OFF</option>
+        </select>
+        <select id="fxSelect" class="navTheme" aria-label="Change page effect" title="Snow / Crackers effect" hidden>
+          <option value="snow">FX · SNOW</option>
+          <option value="crackers">FX · CRACKERS</option>
+          <option value="off">FX · OFF</option>
+        </select>
+        <select id="cardSelect" class="navTheme" aria-label="Change card style" title="Card style" hidden>
+          <option value="neon">CARD · NEON</option>
+          <option value="glass">CARD · GLASS</option>
+          <option value="flat">CARD · FLAT</option>
+          <option value="outline">CARD · OUTLINE</option>
+        </select>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="heroCopy" data-reveal="left">
+        <div class="eyebrow"><i></i> 6 WHEEL GAMER <span>·</span> ETS2 &amp; BUSSID MODS</div>
+        <h1 id="hero-title" class="heroPopTitle" aria-label="6 WHEEL GAMER">
+          <span class="heroPopWord">6</span>
+          <span class="heroPopWord">WHEEL</span>
+          <span class="heroPopWord">GAMER</span>
+        </h1>
+        <p>Free Indian bus, truck, traffic and map mods for Euro Truck Simulator 2 and Bussid. Made by 6 WHEEL GAMER. Browse releases, check download details and get the latest updates.</p>
+        <a class="primaryLink busRoadButton" href="#library">
+          <span class="btnRoadDeco" aria-hidden="true"></span>
+          <span class="btnTextMain">EXPLORE MOD HUB</span>
+          <span class="btnBadge"><b id="btnCount">11</b> RELEASES →</span>
+        </a>
+        <div class="heroFootnote"><span class="statusDot"></span> FREE MOD DOWNLOADS <span class="footnoteDivider"></span> BUILT BY 6 WHEEL GAMER</div>
+      </div>
+
+      <div class="heroShowcase" data-reveal="right">
+        <div class="stageGrid" aria-hidden="true"></div>
+        <div class="headlightCone" aria-hidden="true"></div>
+        <div class="stageEmblemGlow" aria-hidden="true"></div>
+        <div class="stageRoad" aria-hidden="true"></div>
+        <span class="stageGhost" aria-hidden="true">NEON ZONE</span>
+        <img class="stageLogo" src="assets/logo.webp" alt="6 Wheel Gamer logo mark" draggable="false">
+        <div class="driverPods" id="driverPods" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="trustRow wrap" aria-label="Collection details" data-reveal="up">
+      <div><strong>01</strong><span>BUILT FOR ETS2 &amp; BUSSID</span></div>
+      <div><strong>02</strong><span>FREE MOD DOWNLOADS</span></div>
+      <div><strong>03</strong><span>MADE BY 6 WHEEL GAMER</span></div>
+    </section>
+
+    <section class="librarySection wrap" id="library" aria-labelledby="library-title">
+      <div class="libraryIntro" data-reveal="up">
+        <div>
+          <div class="eyebrow"><i></i> DOWNLOAD CENTRE</div>
+          <h2 id="library-title">The mod <em>library.</em></h2>
+          <p>Browse all 6 WHEEL GAMER releases. Each mod has its own download link, password note and tutorial video.</p>
+        </div>
+        <div class="libraryStat"><strong id="statCount">11</strong><span>RELEASES</span></div>
+      </div>
+
+      <div class="libraryBar" data-reveal="up">
+        <div class="categoryTabGroup" role="tablist" aria-label="Mod Categories" id="categoryTabs"></div>
+        <span class="libraryNote">New bus, truck and ETS2 mods added as they release.</span>
+      </div>
+
+      <div class="libraryTools" data-reveal="up">
+        <div class="filterGroup" aria-label="Filter by game" id="platformFilters">
+          <button type="button" class="filterChip active" data-platform="all" aria-pressed="true">All games</button>
+          <button type="button" class="filterChip" data-platform="ets2" aria-pressed="false">ETS2</button>
+          <button type="button" class="filterChip" data-platform="bussid" aria-pressed="false">Bussid</button>
+        </div>
+        <label class="searchBox">
+          <span aria-hidden="true">⌕</span>
+          <input type="search" id="modSearch" placeholder="Search mods by name, game, vehicle..." aria-label="Search mods" autocomplete="off">
+        </label>
+      </div>
+
+      <div class="modGrid" id="modGrid" aria-live="polite"></div>
+      <div class="emptyState" id="emptyState" hidden>
+        <strong>No mods found.</strong>
+        <span>Try another search or change the filters.</span>
+        <button type="button" class="emptyReset" id="emptyReset">RESET FILTERS</button>
+      </div>
+
+      <div class="libraryFoot" aria-hidden="true">
+        <span>COMMUNITY MADE</span><span>FOR ETS2 &amp; BUSSID</span>
+      </div>
+    </section>
+
+    <section class="communityBand" aria-labelledby="community-title">
+      <div class="wrap communityInner" data-reveal="up">
+        <div class="communityTitle">
+          <div class="eyebrow"><i></i> FOLLOW THE BUILDS</div>
+          <h2 id="community-title">New releases,<br><em>when they’re ready.</em></h2>
+        </div>
+        <p>Follow 6 WHEEL GAMER for new mods, updates and release notes.</p>
+        <div class="communityLinks">
+          <a href="https://youtube.com/@6wheelgamer" target="_blank" rel="noreferrer" class="communityBtn primary">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            <span>YOUTUBE</span><span class="arrow">↗</span>
+          </a>
+          <a href="https://www.instagram.com/6_wheel_gamer.07" target="_blank" rel="noreferrer" class="communityBtn">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            <span>INSTAGRAM</span><span class="arrow">↗</span>
+          </a>
+          <a href="https://dangerdrivers.blogspot.com/" target="_blank" rel="noreferrer" class="communityBtn">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42L17.59 5H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>
+            <span>BLOG</span><span class="arrow">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footerInner">
+      <div class="footerTop">
+        <a class="footerBrandLink" href="#top" aria-label="6 Wheel Gamer home">
+          <img src="assets/logo.webp" alt="" width="46" height="46" class="footerBrand">
+          <span><strong>6 WHEEL GAMER</strong><small>ETS2 &amp; BUSSID MOD DEVELOPER</small></span>
+        </a>
+        <div class="footerSocials">
+          <a href="https://youtube.com/@6wheelgamer" target="_blank" rel="noreferrer" class="footerSocialLink"><span>YOUTUBE ↗</span></a>
+          <a href="https://www.instagram.com/6_wheel_gamer.07" target="_blank" rel="noreferrer" class="footerSocialLink"><span>INSTAGRAM ↗</span></a>
+          <a href="https://dangerdrivers.blogspot.com/" target="_blank" rel="noreferrer" class="footerSocialLink"><span>BLOG ↗</span></a>
+        </div>
+      </div>
+      <div class="footerBottom">
+        <small>Community-made mods. Not affiliated with SCS Software.</small>
+        <div class="footerLinks">
+          <button type="button" class="footerLink" data-notice="privacy">PRIVACY</button>
+          <button type="button" class="footerLink" data-notice="terms">TERMS</button>
+          <small>© <span id="year">2026</span> 6 WHEEL GAMER</small>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <aside class="jkNewsBar" aria-label="Latest 6WHEELGAMER news" id="newsBar">
+    <div class="jkNewsBadge"><span class="jkNewsPulse" aria-hidden="true"></span><span>LIVE UPDATES</span></div>
+    <div class="jkNewsMarquee"><div class="jkNewsTrack" id="newsTrack"></div></div>
+  </aside>
+
+  <dialog class="modDialog" id="modDialog" aria-labelledby="dialogTitle">
+    <div class="dialogInner">
+      <button type="button" class="dialogClose" id="dialogClose" aria-label="Close">✕</button>
+      <img class="dialogCover" id="dialogCover" src="" alt="">
+      <div class="dialogBody">
+        <div class="dialogMeta" id="dialogMeta"></div>
+        <h3 id="dialogTitle"></h3>
+        <p id="dialogDesc"></p>
+        <dl class="dialogFacts" id="dialogFacts"></dl>
+        <div class="dialogSteps" id="dialogSteps"></div>
+        <div class="dialogActions" id="dialogActions"></div>
+        <div class="subGate" id="subGate" hidden></div>
+        <div class="paidUnlock" id="dialogUnlock" hidden></div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="noticeDialog" id="noticeDialog" aria-labelledby="noticeTitle">
+    <div class="noticePanel">
+      <button type="button" class="dialogClose" id="noticeClose" aria-label="Close">✕</button>
+      <h2 id="noticeTitle"></h2>
+      <div id="noticeBody"></div>
+    </div>
+  </dialog>
+
+  <dialog class="uploadDialog" id="uploadDialog" aria-labelledby="uploadDialogTitle">
+    <div class="uploadPanel">
+      <button type="button" class="dialogClose" id="uploadClose" aria-label="Close">✕</button>
+      <div class="eyebrow"><i></i> OWNER CONTROL ROOM</div>
+      <h2 class="uploadTitle" id="uploadDialogTitle">ADD NEW <em>MOD.</em></h2>
+
+      <section id="upLoading" class="adminCard">
+        <p class="adminHint">Checking sign in...</p>
+      </section>
+
+      <section id="upSignedOut" class="adminCard" hidden>
+        <h2>Sign in to continue</h2>
+        <p>Sign in with your Freebuff account. Only the site owner can upload mods.</p>
+        <a class="adminBtn pink" href="/auth/freebuff/signin?returnTo=/?owner=1">SIGN IN WITH FREEBUFF</a>
+      </section>
+
+      <section id="upNotOwner" class="adminCard" hidden>
+        <h2>Not the owner</h2>
+        <p>This Freebuff account is not the owner of this site. Signed in as <strong id="upNotOwnerWho"></strong>.</p>
+      </section>
+
+      <section id="upOwner" hidden>
+        <div class="adminBar uploadEditBar" id="uploadEditBar" hidden>
+          <span class="adminWho">EDITING: <strong id="uploadEditTitle"></strong></span>
+          <button type="button" class="adminBtn ghost" id="uploadEditCancel">CANCEL EDIT</button>
+        </div>
+        <form id="uploadForm" class="adminForm" novalidate>
+          <div class="coverPick">
+            <label class="coverDrop" for="coverFile" id="coverDrop">
+              <img id="coverPreview" alt="Cover preview" hidden>
+              <span id="coverDropText"><b>CHOOSE COVER IMAGE</b><small>JPG, PNG or WebP · max 5 MB</small></span>
+            </label>
+            <input type="file" id="coverFile" accept="image/jpeg,image/png,image/webp" hidden>
+          </div>
+
+          <label class="adminField">
+            <span>Mod title</span>
+            <input type="text" id="fTitle" maxlength="90" required placeholder="e.g. NEW BUS MOD">
+          </label>
+
+          <div class="adminRow">
+            <label class="adminField">
+              <span>Category</span>
+              <select id="fCategory">
+                <option>Bussid Buses</option>
+                <option>Bussid Trucks</option>
+                <option>ETS2 Mods</option>
+              </select>
+            </label>
+            <label class="adminField">
+              <span>Release date</span>
+              <input type="text" id="fDate" maxlength="24" required placeholder="23 DEC 2026">
+            </label>
+          </div>
+
+          <label class="adminField">
+            <span>Description</span>
+            <textarea id="fDesc" rows="3" maxlength="600" required placeholder="Short description shown on the mod card."></textarea>
+          </label>
+
+          <div class="adminRow">
+            <label class="adminField">
+              <span>Download link</span>
+              <input type="url" id="fDownload" required placeholder="https://sharemods.com/...">
+            </label>
+            <label class="adminField">
+              <span>Download host</span>
+              <input type="text" id="fHost" maxlength="40" value="ShareMods">
+            </label>
+          </div>
+
+          <div class="adminRow">
+            <label class="adminField">
+              <span>Video link (optional)</span>
+              <input type="url" id="fVideo" placeholder="https://youtu.be/...">
+            </label>
+            <label class="adminField">
+              <span>Blog post link (optional)</span>
+              <input type="url" id="fPost" placeholder="https://dangerdrivers.blogspot.com/...">
+            </label>
+          </div>
+
+          <label class="adminCheck"><input type="checkbox" id="fPassword"> Password is shown in the video</label>
+          <label class="adminCheck"><input type="checkbox" id="fPaid"> Paid mod (buyers pay before they get the mod)</label>
+          <p class="adminHint">For a paid mod, choose a real category above (Bussid Buses, Bussid Trucks or ETS2 Mods) and tick Paid mod.</p>
+          <div id="paidFields" hidden>
+            <div class="adminRow">
+              <label class="adminField">
+                <span>Price</span>
+                <input type="text" id="fPrice" maxlength="30" placeholder="₹50 / 50 RS">
+              </label>
+              <label class="adminField">
+                <span>Payment number / UPI</span>
+                <input type="text" id="fContact" maxlength="120" placeholder="GPay · 7824915218">
+              </label>
+            </div>
+            <label class="adminField">
+              <span>Unlock code (send this to the buyer after payment)</span>
+              <input type="text" id="fUnlockCode" maxlength="24" autocomplete="off" placeholder="Leave empty to auto-generate">
+            </label>
+          </div>
+
+          <p class="adminError" id="uploadError" hidden></p>
+          <p class="adminOk" id="uploadOk" hidden></p>
+          <button type="submit" class="adminBtn pink" id="uploadBtn">PUBLISH MOD</button>
+        </form>
+
+        <div class="uploadManage">
+          <h3>Uploaded mods</h3>
+          <p class="adminHint" id="upListHint">Loading...</p>
+          <div class="adminModList" id="upModList"></div>
+        </div>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog class="noticeDialog profileDialog" id="profileDialog" aria-labelledby="profileTitle">
+    <div class="noticePanel profilePanel">
+      <button type="button" class="dialogClose" id="profileClose" aria-label="Close">✕</button>
+      <p class="nyKicker">MY ACCOUNT</p>
+      <h2 id="profileTitle">PROFILE</h2>
+      <p class="profileEmail" id="profileEmail"></p>
+      <a class="profileYt" id="profileYt" target="_blank" rel="noopener" hidden></a>
+
+      <div class="profileSection">
+        <h3>YOUTUBE CHANNEL</h3>
+        <form id="ytForm" class="profileForm" novalidate>
+          <input type="url" name="yt" placeholder="https://youtube.com/@yourchannel" maxlength="300" autocomplete="url">
+          <button type="submit" class="dialogBtn accent" id="ytBtn">SAVE CHANNEL LINK</button>
+          <p class="unlockMsg" id="ytMsg" hidden></p>
+        </form>
+      </div>
+
+      <div class="profileSection">
+        <h3>CHANGE PASSWORD</h3>
+        <form id="passwordForm" class="profileForm" novalidate>
+          <input type="password" name="current" placeholder="Current password" required autocomplete="current-password">
+          <input type="password" name="next" placeholder="New password (min 6)" required minlength="6" autocomplete="new-password">
+          <input type="password" name="confirm" placeholder="Confirm new password" required minlength="6" autocomplete="new-password">
+          <button type="submit" class="dialogBtn accent" id="passwordBtn">UPDATE PASSWORD</button>
+          <p class="unlockMsg" id="passwordMsg" hidden></p>
+        </form>
+      </div>
+
+      <div class="profileSection">
+        <h3>YOUR WISHLIST</h3>
+        <div id="wishlistList" class="wishlistList"></div>
+      </div>
+
+      <div class="profileFoot">
+        <button type="button" class="dialogBtn secondary" id="visitorLogoutBtn">LOG OUT</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+  <script src="upload.js"></script>
+</body>
+</html>
